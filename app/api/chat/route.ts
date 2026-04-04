@@ -2,12 +2,21 @@ import { streamText, tool } from 'ai';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { z } from 'zod';
 
+const googleApiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+
 const google = createGoogleGenerativeAI({
-  apiKey: process.env.GEMINI_API_KEY || 'AIzaSyD8HZ0KBz6d08pbx5b8hPsoRNTOfrE__So',
+  apiKey: googleApiKey,
 });
 
 export async function POST(req: Request) {
   console.log("--> API /api/chat HIT!");
+
+  if (!googleApiKey) {
+    return new Response(JSON.stringify({ error: 'Missing GOOGLE_API_KEY in environment variables.' }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
   
   const { messages, resortContext } = await req.json();
 
@@ -27,7 +36,7 @@ If the GM gives a direct operational command (like "Move 5 staff", "Prioritize c
 
   try {
     const result = await streamText({
-      model: google('gemini-1.5-flash'),
+      model: google(process.env.GOOGLE_MODEL || 'gemini-3.1-flash-lite-preview'),
       system: systemPrompt,
       messages,
       tools: {
@@ -36,7 +45,7 @@ If the GM gives a direct operational command (like "Move 5 staff", "Prioritize c
           parameters: z.object({
             instruction: z.string().describe('The raw natural language override instruction from the GM')
           }),
-          // @ts-ignore
+          // @ts-expect-error ai tool execute typing is narrower than runtime payload here.
           execute: async ({ instruction }: { instruction: string }) => {
             // Internal call to our Parser API (T-15)
             const parseReq = await fetch(`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/api/override`, {
@@ -68,11 +77,11 @@ If the GM gives a direct operational command (like "Move 5 staff", "Prioritize c
       }
     });
 
-    // @ts-ignore
-    return result.toDataStreamResponse();
-  } catch (error: any) {
+    return result.toUIMessageStreamResponse();
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Internal server error';
     console.error('Chat API Error:', error);
-    return new Response(JSON.stringify({ error: error.message || 'Internal server error' }), {
+    return new Response(JSON.stringify({ error: message }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },
     });

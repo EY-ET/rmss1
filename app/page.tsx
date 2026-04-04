@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { TomorrowOverview } from '@/components/dashboard/tomorrow-overview';
+import { AIInsights } from '@/components/dashboard/ai-insights';
 import { ModeComparison } from '@/components/dashboard/mode-comparison';
 import { ModeSimulation } from '@/components/dashboard/mode-simulation';
 import { ApprovalPanel } from '@/components/dashboard/approval-panel';
@@ -67,6 +68,7 @@ export default function Home() {
 
       {/* 2. Main Dashboard Layout */}
       <div className="space-y-32">
+         <AIInsights />
          <TomorrowOverview />
          
          <div className="pt-32 border-t border-stone-100" id="mode-compare">

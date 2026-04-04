@@ -10,29 +10,45 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
+import { useChat } from '@ai-sdk/react';
+import { useResort } from '@/components/resort-context';
+
 type Message = {
   id: string;
-  role: 'user' | 'assistant';
+  role: 'user' | 'assistant' | 'system' | 'data';
   content: string;
-  sender: string;
-  time: string;
+  sender?: string;
+  time?: string;
   type?: 'global' | 'housekeeping' | 'f&b' | 'system';
 };
 
 export function AgentChat() {
+  const { activeBranch, bookings } = useResort();
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'global' | 'housekeeping' | 'f&b'>('global');
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: '1',
-      role: 'assistant',
-      content: 'Good afternoon, GM Dawit. I’ve analyzed tomorrow’s Saturday profile. We have a high-occupancy leisure rush arriving at 2:00 PM. How can I assist with your planning?',
-      sender: 'Global Ops AI',
-      time: '12:44 PM',
-      type: 'global'
-    }
-  ]);
-  const [input, setInput] = useState('');
+  
+  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
+    api: '/api/chat',
+    body: {
+      resortContext: {
+        activeBranch: activeBranch.name,
+        branchCoords: activeBranch.center,
+        totalBookings: bookings.length,
+        occupancyRate: `${Math.round((bookings.filter(b => b.status === 'Checked-In').length / activeBranch.rooms.length) * 100)}%`,
+        activeRooms: activeBranch.rooms.filter(r => r.status === 'Occupied').length,
+        maintenanceBacklog: activeBranch.rooms.filter(r => r.status === 'Maintenance').length,
+        currentEmployeeDensity: activeBranch.zones.map(z => ({ zone: z.label, workers: z.count, capacity: z.capacity }))
+      }
+    },
+    initialMessages: [
+      {
+        id: 'welcome',
+        role: 'assistant',
+        content: `Good afternoon, GM Dawit. I’ve analyzed the ${activeBranch.name} profile. We have ${bookings.filter(b => b.status !== 'Checked-Out').length} active guest nodes. How can I assist with your planning?`,
+      }
+    ]
+  });
+
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,32 +60,9 @@ export function AgentChat() {
     }
   }, [messages, isOpen]);
 
-  const handleSend = () => {
-    if (!input.trim()) return;
-    
-    const userMsg: Message = {
-      id: Date.now().toString(),
-      role: 'user',
-      content: input,
-      sender: 'GM Dawit T.',
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    };
-    
-    setMessages(prev => [...prev, userMsg]);
-    setInput('');
-
-    // Mock AI Response
-    setTimeout(() => {
-        const aiMsg: Message = {
-            id: (Date.now() + 1).toString(),
-            role: 'assistant',
-            content: `I’ve cross-referenced that with the current ${activeTab === 'global' ? 'overall resort' : activeTab} status. I recommend a "Protect Guest Experience" posture for that window. Should I simulate a staffing shift?`,
-            sender: activeTab === 'global' ? 'Global Ops AI' : `${activeTab.toUpperCase()} Agent`,
-            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            type: activeTab
-        };
-        setMessages(prev => [...prev, aiMsg]);
-    }, 1000);
+  const handleCustomSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    handleSubmit(e);
   };
 
   return (
@@ -141,7 +134,7 @@ export function AgentChat() {
           <CardContent className="flex-1 p-0 overflow-hidden bg-white/20">
             <ScrollArea className="h-full p-10" ref={scrollRef}>
               <div className="space-y-10">
-                {messages.map((msg) => (
+                {messages.map((msg: any) => (
                   <div key={msg.id} className={`flex flex-col gap-4 ${msg.role === 'user' ? 'items-end' : 'items-start'} animate-in fade-in slide-in-from-bottom-2 duration-500`}>
                     <div className="flex items-center gap-3">
                         {msg.role === 'assistant' && (
@@ -149,7 +142,9 @@ export function AgentChat() {
                                 <Bot className="size-4 text-teal-400" />
                             </div>
                         )}
-                        <span className="text-[11px] font-black text-stone-500 uppercase tracking-widest">{msg.sender} • {msg.time}</span>
+                        <span className="text-[11px] font-black text-stone-500 uppercase tracking-widest">
+                          {msg.role === 'assistant' ? 'Global Ops AI' : 'GM Dawit T.'} • Just now
+                        </span>
                     </div>
                     <div className={`max-w-[85%] px-8 py-5 text-sm font-bold tracking-tight leading-relaxed shadow-premium ${
                         msg.role === 'user' 
@@ -160,6 +155,12 @@ export function AgentChat() {
                     </div>
                   </div>
                 ))}
+                {isLoading && (
+                   <div className="flex items-center gap-3 text-stone-300 animate-pulse">
+                      <Zap className="size-4 animate-spin" />
+                      <span className="text-[10px] font-black uppercase tracking-widest">AI Intelligence Stream Active...</span>
+                   </div>
+                )}
               </div>
             </ScrollArea>
           </CardContent>
@@ -173,7 +174,10 @@ export function AgentChat() {
                             variant="outline" 
                             size="sm" 
                             className="bg-white border-none text-[11px] font-black uppercase tracking-widest text-stone-500 px-5 h-10 rounded-full hover:bg-stone-900 hover:text-white transition-all shadow-sm active:scale-95"
-                            onClick={() => setInput(`Analyze ${suggestion}`)}
+                            onClick={() => {
+                              const event = { target: { value: `Analyze ${suggestion}` } } as any;
+                              handleInputChange(event);
+                            }}
                         >
                             {suggestion}
                         </Button>
@@ -184,12 +188,13 @@ export function AgentChat() {
                         placeholder="Type operational query..." 
                         className="h-16 pl-8 pr-16 rounded-3xl border-none bg-white text-base font-bold tracking-tight shadow-premium focus-visible:ring-stone-900 transition-all placeholder:text-stone-300"
                         value={input}
-                        onChange={(e) => setInput(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+                        onChange={handleInputChange}
+                        onKeyDown={(e) => e.key === 'Enter' && handleCustomSend(e as any)}
                     />
                     <Button 
-                        onClick={handleSend}
+                        onClick={handleCustomSend as any}
                         size="icon" 
+                        disabled={isLoading}
                         className="absolute right-2.5 top-2.5 size-11 rounded-2xl bg-stone-900 text-white transition-all hover:scale-105 active:scale-95 shadow-lg active:shadow-none shadow-stone-900/20"
                     >
                         <Send className="size-5" />

@@ -20,8 +20,11 @@ import {
   Zap,
   History,
   ShieldCheck,
-  LayoutGrid
+  LayoutGrid,
+  Map as MapIcon,
+  Key
 } from 'lucide-react';
+import { ResortHeatmap } from '@/components/dashboard/resort-heatmap';
 
 import {
   Sidebar,
@@ -49,6 +52,8 @@ export function AppSidebar() {
     { icon: History, label: 'Audit Trail', href: '/audit-trail' },
     { icon: FolderOpen, label: 'Projects', href: '/projects' },
     { icon: Users, label: 'Team', href: '/team' },
+    { icon: MapIcon, label: 'Live Map', href: '/map' },
+    { icon: Key, label: 'Front Desk', href: '/front-desk' },
   ];
 
   const intelligenceNav = [

@@ -51,12 +51,12 @@ export function BookingTerminal() {
               </div>
               <h2 className="text-4xl font-black tracking-tighter text-stone-900 uppercase tracking-[0.3em] leading-none">Front Desk Terminal</h2>
            </div>
-           <p className="text-stone-500 text-[12px] font-black uppercase tracking-widest leading-relaxed">
+           <p className="text-stone-500 text-[14px] font-bold uppercase tracking-widest leading-relaxed">
               Guest registration and room inventory sync for {activeBranch.name}
            </p>
         </div>
         <div className="flex items-center gap-4">
-           <Badge variant="outline" className="h-12 px-8 rounded-2xl border-stone-100 bg-stone-50 text-stone-900 font-black uppercase tracking-widest text-[11px] shadow-sm border-2">
+           <Badge variant="outline" className="h-12 px-8 rounded-2xl border-stone-100 bg-stone-50 text-stone-900 font-bold uppercase tracking-widest text-[13px] shadow-sm border-2">
               <Activity className="size-4 mr-2 text-emerald-500" />
               Terminal Active
            </Badge>
@@ -72,10 +72,10 @@ export function BookingTerminal() {
           <Card className="shadow-none border-2 border-stone-100 rounded-[3rem] bg-white overflow-hidden shadow-soft hover:shadow-premium transition-all duration-500">
             <CardHeader className="p-10 pb-6">
               <CardTitle className="text-xl font-black uppercase tracking-tighter flex items-center gap-3">
-                <UserPlus className="size-6 text-stone-300" />
+                <UserPlus className="size-6 text-stone-500" />
                 Register New Guest
               </CardTitle>
-              <CardDescription className="text-[11px] font-black text-stone-400 uppercase tracking-widest mt-2">Create guest profile & operational node</CardDescription>
+              <CardDescription className="text-[13px] font-bold text-stone-900 uppercase tracking-widest mt-2">Create guest profile & operational node</CardDescription>
             </CardHeader>
             <CardContent className="p-10 pt-0">
               <form onSubmit={handleRegister} className="space-y-6">
@@ -89,7 +89,7 @@ export function BookingTerminal() {
                     />
                  </div>
                  <div className="space-y-3">
-                    <Label className="text-[11px] font-black text-stone-300 uppercase tracking-widest">Email Address</Label>
+                    <Label className="text-[13px] font-bold text-stone-900 uppercase tracking-widest">Email Address</Label>
                     <Input 
                       type="email"
                       placeholder="dawit@kuriftu.com" 
@@ -100,7 +100,7 @@ export function BookingTerminal() {
                  </div>
                  <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-3">
-                        <Label className="text-[11px] font-black text-stone-300 uppercase tracking-widest">Check In</Label>
+                        <Label className="text-[13px] font-bold text-stone-900 uppercase tracking-widest">Check In</Label>
                         <Input 
                           placeholder="Apr 4" 
                           className="h-14 bg-stone-50 border-stone-100 rounded-2xl text-sm font-bold tracking-tight focus-visible:ring-stone-900 transition-all shadow-inner"
@@ -109,7 +109,7 @@ export function BookingTerminal() {
                         />
                     </div>
                     <div className="space-y-3">
-                        <Label className="text-[11px] font-black text-stone-300 uppercase tracking-widest">Check Out</Label>
+                        <Label className="text-[13px] font-bold text-stone-900 uppercase tracking-widest">Check Out</Label>
                         <Input 
                           placeholder="Apr 6" 
                           className="h-14 bg-stone-50 border-stone-100 rounded-2xl text-sm font-bold tracking-tight focus-visible:ring-stone-900 transition-all shadow-inner"
@@ -118,9 +118,9 @@ export function BookingTerminal() {
                         />
                     </div>
                  </div>
-                 <Button type="submit" className="w-full h-16 rounded-[1.5rem] bg-stone-900 text-white font-black uppercase tracking-[0.3em] text-[12px] shadow-premium hover:scale-[1.02] active:scale-95 duration-500">
+                 <Button type="submit" className="w-full h-16 rounded-[1.5rem] bg-stone-900 text-white font-bold uppercase tracking-[0.3em] text-[13px] shadow-premium hover:scale-[1.02] active:scale-95 duration-500">
                     Register Node
-                    <ArrowRight className="size-4 ml-2" />
+                    <ArrowRight className="size-4 ml-3" />
                  </Button>
               </form>
             </CardContent>
@@ -146,8 +146,8 @@ export function BookingTerminal() {
                             <User className={`size-6 ${selectedGuestId === guest.id ? 'text-emerald-400' : 'text-stone-300'}`} />
                         </div>
                         <div className="space-y-1">
-                            <span className="text-sm font-black uppercase tracking-tighter block">{guest.name}</span>
-                            <span className={`text-[10px] font-black uppercase tracking-widest ${selectedGuestId === guest.id ? 'text-white/40' : 'text-stone-300'}`}>
+                            <span className="text-sm font-bold uppercase tracking-tighter block">{guest.name}</span>
+                            <span className={`text-[12px] font-bold uppercase tracking-widest ${selectedGuestId === guest.id ? 'text-white/60' : 'text-stone-400'}`}>
                                 {guest.checkIn} — {guest.checkOut}
                             </span>
                         </div>
@@ -181,7 +181,7 @@ export function BookingTerminal() {
                                 status === 'Occupied' ? 'bg-stone-900' :
                                 status === 'Ready' ? 'bg-emerald-500' : 'bg-amber-500'
                             }`} />
-                            <span className="text-[9px] font-black text-stone-400 uppercase tracking-widest">{status}</span>
+                            <span className="text-[12px] font-bold text-stone-900 uppercase tracking-widest">{status}</span>
                         </div>
                      ))}
                   </div>
@@ -203,7 +203,7 @@ export function BookingTerminal() {
                              'bg-stone-50/50 border-stone-100 text-stone-400 hover:border-stone-900 hover:bg-white hover:text-stone-900 cursor-pointer shadow-none'
                           } ${(!selectedGuestId && isSelectable) ? 'opacity-80' : ''}`}
                         >
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] mb-3 opacity-40">{room.type}</span>
+                            <span className="text-[12px] font-bold uppercase tracking-[0.1em] mb-3 opacity-60">{room.type}</span>
                             <span className="text-3xl font-black tracking-tighter leading-none mb-4">{room.number}</span>
                             <div className={`size-1.5 rounded-full ${
                                 room.status === 'Occupied' ? 'bg-emerald-400' : 

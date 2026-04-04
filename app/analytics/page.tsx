@@ -34,11 +34,11 @@ export default function AnalyticsPage() {
              </div>
              <h2 className="text-4xl font-black tracking-tighter text-stone-900 uppercase tracking-[0.3em] leading-none">Resort Analytics Node</h2>
           </div>
-          <p className="text-stone-500 text-[12px] font-black uppercase tracking-widest leading-relaxed">
+          <p className="text-stone-500 text-[14px] font-bold uppercase tracking-widest leading-relaxed">
             Performance metrics and yield optimization data synchronized from resort core node
           </p>
         </div>
-        <Badge variant="outline" className="h-12 px-8 rounded-2xl border-stone-100 bg-stone-50 text-stone-900 font-black uppercase tracking-widest text-[11px] shadow-sm border-2">
+        <Badge variant="outline" className="h-12 px-8 rounded-2xl border-stone-100 bg-stone-50 text-stone-900 font-bold uppercase tracking-widest text-[13px] shadow-sm border-2">
             <Activity className="size-4 mr-2 text-emerald-500" />
             Live Data Sync Active
         </Badge>
@@ -52,13 +52,13 @@ export default function AnalyticsPage() {
         ].map((stat, i) => (
           <Card key={i} className="shadow-none border-stone-100 bg-white rounded-[3rem] p-10 shadow-soft hover:shadow-premium transition-all duration-500 group border-2 hover:border-stone-900">
              <div className="flex justify-between items-start mb-8">
-                <span className="text-[11px] font-black text-stone-400 uppercase tracking-[0.3em] group-hover:text-stone-900 transition-colors">{stat.label}</span>
+                <span className="text-[13px] font-bold text-stone-900 uppercase tracking-[0.2em] group-hover:text-stone-900 transition-colors">{stat.label}</span>
                 <div className="size-10 bg-stone-50 rounded-xl flex items-center justify-center text-stone-200 group-hover:bg-stone-900 group-hover:text-white group-hover:shadow-premium transition-all">
                     <stat.icon className="size-5" />
                 </div>
              </div>
              <div className="text-5xl font-black text-stone-900 mb-4 tracking-tighter group-hover:scale-110 origin-left transition-transform duration-500">{stat.val}</div>
-             <div className="text-[11px] font-black text-stone-400 uppercase tracking-widest font-bold flex items-center gap-2">
+             <div className="text-[13px] font-bold text-stone-500 uppercase tracking-widest font-bold flex items-center gap-2">
                 <div className={`size-1.5 rounded-full ${stat.color === 'text-emerald-500' ? 'bg-emerald-500' : 'bg-stone-300'}`} />
                 {stat.sub}
              </div>

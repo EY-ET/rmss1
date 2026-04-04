@@ -79,14 +79,14 @@ export function AppSidebar() {
                     asChild
                     tooltip={item.label}
                     isActive={pathname === item.href}
-                    className={`h-11 px-6 rounded-2xl transition-all duration-300 font-black uppercase tracking-[0.2em] text-[11px] ${
+                    className={`h-13 px-6 rounded-2xl transition-all duration-300 font-bold uppercase tracking-[0.1em] text-[13px] ${
                       pathname === item.href 
                         ? 'bg-stone-900 text-white shadow-premium scale-[1.02] border-none' 
-                        : 'text-stone-400 hover:text-stone-900 hover:bg-stone-50 border-none'
+                        : 'text-stone-500 hover:text-stone-900 hover:bg-stone-50 border-none'
                     }`}
                   >
-                    <a className="flex items-center gap-4">
-                      <item.icon className={`size-4 ${pathname === item.href ? 'text-emerald-400' : 'text-stone-300 group-hover:text-stone-900'}`} />
+                    <a className="flex items-center gap-5">
+                      <item.icon className={`size-5 ${pathname === item.href ? 'text-emerald-400' : 'text-stone-400 group-hover:text-stone-900'}`} />
                       <span>{item.label}</span>
                       {pathname === item.href && <div className="absolute right-4 size-1.5 bg-emerald-500 rounded-full animate-pulse" />}
                     </a>
@@ -98,7 +98,7 @@ export function AppSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel className="px-6 text-[10px] font-black text-stone-300 uppercase tracking-[0.3em] mb-6">Operational Intelligence</SidebarGroupLabel>
+          <SidebarGroupLabel className="px-6 text-[12px] font-bold text-stone-900 uppercase tracking-[0.2em] mb-6">Operational Intelligence</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="gap-3">
               {intelligenceNav.map((item) => (
@@ -108,14 +108,14 @@ export function AppSidebar() {
                       asChild
                       tooltip={item.label}
                       isActive={pathname === item.href}
-                      className={`h-11 px-6 rounded-2xl transition-all font-black uppercase tracking-[0.2em] text-[11px] ${
+                      className={`h-13 px-6 rounded-2xl transition-all duration-300 font-bold uppercase tracking-[0.1em] text-[13px] ${
                         pathname === item.href 
                           ? 'bg-stone-900 text-white shadow-premium scale-[1.02] border-none' 
-                          : 'text-stone-400 hover:text-stone-900 hover:bg-stone-50 border-none'
+                          : 'text-stone-500 hover:text-stone-900 hover:bg-stone-50 border-none'
                       }`}
                     >
-                      <a className="flex items-center gap-4">
-                        <item.icon className={`size-4 ${pathname === item.href ? 'text-emerald-400' : 'text-stone-300 group-hover:text-stone-900'}`} />
+                      <a className="flex items-center gap-5">
+                        <item.icon className={`size-5 ${pathname === item.href ? 'text-emerald-400' : 'text-stone-400 group-hover:text-stone-900'}`} />
                         <span>{item.label}</span>
                       </a>
                     </SidebarMenuButton>
@@ -140,14 +140,14 @@ export function AppSidebar() {
                   asChild
                   tooltip={item.label}
                   isActive={pathname === item.href}
-                  className={`h-11 px-6 rounded-2xl transition-all font-black uppercase tracking-[0.2em] text-[11px] ${
+                  className={`h-13 px-6 rounded-2xl transition-all font-bold uppercase tracking-[0.1em] text-[13px] ${
                     pathname === item.href 
                       ? 'bg-stone-900 text-white shadow-premium scale-[1.02] border-none' 
-                      : 'text-stone-400 hover:text-stone-900 hover:bg-stone-50 border-none'
+                      : 'text-stone-500 hover:text-stone-900 hover:bg-stone-50 border-none'
                   }`}
                 >
-                  <a className="flex items-center gap-4">
-                    <item.icon className="size-4" />
+                  <a className="flex items-center gap-5">
+                    <item.icon className="size-5" />
                     <span>{item.label}</span>
                   </a>
                 </SidebarMenuButton>
@@ -162,8 +162,8 @@ export function AppSidebar() {
                 <AvatarFallback className="bg-stone-900 text-stone-100 text-[11px] font-black">DT</AvatarFallback>
               </Avatar>
               <div className="flex flex-col gap-1.5 leading-none group-data-[collapsible=icon]:hidden overflow-hidden">
-                <span className="text-sm font-black text-stone-900 tracking-tighter truncate">Dawit T.</span>
-                <span className="text-[10px] text-stone-400 font-black uppercase tracking-[0.15em] truncate">gm@kuriftu.com</span>
+                <span className="text-sm font-bold text-stone-900 tracking-tighter truncate">Dawit T.</span>
+                <span className="text-[12px] text-stone-500 font-bold uppercase tracking-[0.1em] truncate">gm@kuriftu.com</span>
               </div>
             </div>
           </SidebarMenuItem>

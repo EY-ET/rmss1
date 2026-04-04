@@ -41,21 +41,21 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
                   <h1 className="text-base font-bold text-stone-900 uppercase tracking-widest leading-none">
                      {activeBranch.name} Resort
                   </h1>
-                  <Badge variant="outline" className="text-[9px] font-bold uppercase tracking-widest text-stone-400 border-stone-200 shadow-none px-2 py-0.5">Decision Pending</Badge>
+                  <Badge variant="outline" className="text-[12px] font-bold uppercase tracking-widest text-stone-900 border-stone-200 shadow-none px-3 py-1 bg-stone-50">Decision Pending</Badge>
                 </div>
-                <div className="flex items-center gap-4 text-[10px] text-stone-400 font-bold uppercase tracking-wider mt-1.5 ">
+                <div className="flex items-center gap-4 text-[12px] text-stone-500 font-bold uppercase tracking-wider mt-1.5 ">
                   <span className="tracking-tight">Tomorrow, Saturday</span>
-                  <span className="text-stone-200">/</span>
+                  <span className="text-stone-300">/</span>
                   <span className="tracking-tight">Synced 2 min ago</span>
                   <span className="text-stone-200">/</span>
                   <span className="tracking-tight">GM: Dawit T.</span>
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-8 text-[11px] font-bold uppercase tracking-widest text-stone-400">
+            <div className="flex items-center gap-8 text-[13px] font-bold uppercase tracking-widest text-stone-900">
               <span className="cursor-pointer hover:text-stone-900 transition-colors tracking-tight">GitHub</span>
               <span className="cursor-pointer hover:text-stone-900 transition-colors tracking-tight">Support</span>
-              <div className="size-8 rounded-full bg-stone-100 border border-stone-200 flex items-center justify-center text-stone-500 shadow-sm">DT</div>
+              <div className="size-9 rounded-full bg-stone-100 border border-stone-200 flex items-center justify-center text-stone-900 font-bold shadow-sm">DT</div>
             </div>
           </div>
         </header>

@@ -87,16 +87,16 @@ export function OperationsBoard() {
                     <div className={`size-16 ${dept.shadow} rounded-[1.5rem] flex items-center justify-center ${dept.color} group-hover:scale-110 transition-all duration-700 shadow-inner group-hover:bg-stone-900 group-hover:text-white group-hover:shadow-premium`}>
                         <dept.icon className="size-8" />
                     </div>
-                    <Badge variant="outline" className={`h-8 px-4 rounded-full text-[11px] font-black uppercase tracking-widest border-none flex items-center gap-2 bg-white shadow-sm font-bold ${dept.color} ring-1 ring-stone-100`}>
+                    <Badge variant="outline" className={`h-8 px-4 rounded-full text-[13px] font-bold uppercase tracking-widest border-none flex items-center gap-2 bg-white shadow-sm font-bold ${dept.color} ring-1 ring-stone-100`}>
                         <Activity className="size-3.5" />
                         {dept.status}
                     </Badge>
                 </div>
                 <CardTitle className="text-2xl font-black text-stone-900 uppercase tracking-tighter leading-tight">{dept.name}</CardTitle>
                 <div className="flex items-center gap-3 mt-4">
-                    <span className="text-[12px] font-black text-stone-400 uppercase tracking-[0.3em] leading-none">Dept ID: OP-0{i+1}</span>
+                    <span className="text-[13px] font-bold text-stone-900 uppercase tracking-[0.2em] leading-none">Dept ID: OP-0{i+1}</span>
                     <div className="size-1.5 bg-stone-100 rounded-full" />
-                    <span className="text-[10px] font-black text-stone-200 uppercase tracking-widest leading-none">Sync: 12ms</span>
+                    <span className="text-[12px] font-bold text-stone-500 uppercase tracking-widest leading-none">Sync: 12ms</span>
                 </div>
             </CardHeader>
             <CardContent className="p-10 pt-8 space-y-8">
@@ -114,15 +114,15 @@ export function OperationsBoard() {
                                     task.status === 'deferred' ? 'text-stone-300' : 'text-stone-900'
                                 }`}>{task.label}</span>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-[11px] font-black text-stone-400 uppercase tracking-widest leading-none font-bold">{task.time}</span>
+                                    <span className="text-[13px] font-bold text-stone-500 uppercase tracking-widest leading-none font-bold">{task.time}</span>
                                     <div className="size-1 bg-stone-100 rounded-full" />
-                                    <span className="text-[9px] font-black text-stone-200 uppercase tracking-[0.4em] leading-none">NODE-IDX</span>
+                                    <span className="text-[11px] font-bold text-stone-300 uppercase tracking-[0.2em] leading-none">NODE-IDX</span>
                                 </div>
                             </div>
                         </div>
                     ))}
                 </div>
-                <Button variant="outline" className="w-full h-14 rounded-[1.5rem] border-stone-100 text-[11px] font-black uppercase tracking-[0.3em] text-stone-400 font-bold hover:bg-stone-900 hover:text-white hover:border-none transition-all shadow-sm active:scale-95 group">
+                <Button variant="outline" className="w-full h-14 rounded-[1.5rem] border-stone-100 text-[13px] font-bold uppercase tracking-[0.2em] text-stone-900 font-bold hover:bg-stone-900 hover:text-white hover:border-none transition-all shadow-sm active:scale-95 group">
                     Dept Dashboard
                     <ArrowRight className="size-4 group-hover:translate-x-2 transition-transform" />
                 </Button>

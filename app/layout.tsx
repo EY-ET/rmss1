@@ -62,7 +62,6 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
             <RightRail />
           </aside>
         </main>
-        <AgentChat />
       </SidebarInset>
     </SidebarProvider>
   );
@@ -79,10 +78,11 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("antialiased", fontMono.variable, fontSans.variable)}
     >
-      <body className="font-sans">
+      <body className="font-sans" suppressHydrationWarning>
         <ThemeProvider>
           <TooltipProvider>
             <ResortProvider>
+              <AgentChat />
               <DashboardShell>
                 {children}
               </DashboardShell>

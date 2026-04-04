@@ -50,7 +50,6 @@ export function AppSidebar() {
           <SidebarMenu className="gap-0.5">
             {mainNav.map((item) => (
               <SidebarMenuItem key={item.label}>
-                <Link href={item.href} passHref legacyBehavior>
                   <SidebarMenuButton
                     asChild
                     tooltip={item.label}
@@ -61,12 +60,11 @@ export function AppSidebar() {
                         : 'text-stone-500 hover:text-stone-900 hover:bg-stone-50'
                     }`}
                   >
-                    <a className="flex items-center gap-3">
+                    <Link href={item.href} className="flex items-center gap-3">
                       <item.icon className={`size-4 ${pathname === item.href ? 'text-white' : 'text-stone-400'}`} />
                       <span>{item.label}</span>
-                    </a>
+                    </Link>
                   </SidebarMenuButton>
-                </Link>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
@@ -78,7 +76,6 @@ export function AppSidebar() {
             <SidebarMenu className="gap-0.5">
               {intelligenceNav.map((item) => (
                 <SidebarMenuItem key={item.label}>
-                  <Link href={item.href} passHref legacyBehavior>
                     <SidebarMenuButton
                       asChild
                       tooltip={item.label}
@@ -89,12 +86,11 @@ export function AppSidebar() {
                           : 'text-stone-500 hover:text-stone-900 hover:bg-stone-50'
                       }`}
                     >
-                      <a className="flex items-center gap-3">
+                      <Link href={item.href} className="flex items-center gap-3">
                         <item.icon className={`size-4 ${pathname === item.href ? 'text-white' : 'text-stone-400'}`} />
                         <span>{item.label}</span>
-                      </a>
+                      </Link>
                     </SidebarMenuButton>
-                  </Link>
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
@@ -110,7 +106,6 @@ export function AppSidebar() {
             { icon: Search, label: 'Search', href: '/search' },
           ].map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href} passHref legacyBehavior>
                 <SidebarMenuButton
                   asChild
                   tooltip={item.label}
@@ -121,12 +116,11 @@ export function AppSidebar() {
                       : 'text-stone-500 hover:text-stone-900 hover:bg-stone-50'
                   }`}
                 >
-                  <a className="flex items-center gap-3">
+                  <Link href={item.href} className="flex items-center gap-3">
                     <item.icon className="size-4" />
                     <span>{item.label}</span>
-                  </a>
+                  </Link>
                 </SidebarMenuButton>
-              </Link>
             </SidebarMenuItem>
           ))}
 

@@ -11,10 +11,7 @@ import {
   ShieldAlert, 
   CheckCircle2, 
   Clock, 
-  MoreVertical, 
-  User,
   ArrowRight,
-  Zap,
   Activity
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -24,112 +21,96 @@ export function OperationsBoard() {
     {
       name: 'Housekeeping',
       icon: Sparkles,
-      status: '86% Tasked',
+      status: '86% tasked',
       color: 'text-emerald-500',
-      shadow: 'bg-emerald-500/10',
+      shadow: 'bg-emerald-50 text-emerald-600',
       tasks: [
-        { label: 'Suite Block A Priority-Clean', time: '08:00 AM', status: 'ready' },
-        { label: 'VIP Amenity Sync (22 Units)', time: '10:30 AM', status: 'ready' },
+        { label: 'Suite block A priority clean', time: '08:00 AM', status: 'ready' },
+        { label: 'VIP amenity sync', time: '10:30 AM', status: 'ready' },
       ]
     },
     {
       name: 'F&B Operations',
       icon: ChefHat,
-      status: '9.2 Demand',
+      status: 'High demand',
       color: 'text-amber-500',
-      shadow: 'bg-amber-500/10',
+      shadow: 'bg-amber-50 text-amber-600',
       tasks: [
-        { label: 'Early Breakfast Shift Activate', time: '05:45 AM', status: 'ready' },
-        { label: 'Lakeside Grill Staffing +4', time: '12:00 PM', status: 'pending' },
+        { label: 'Early breakfast shift activate', time: '05:45 AM', status: 'ready' },
+        { label: 'Lakeside grill staffing +4', time: '12:00 PM', status: 'pending' },
       ]
     },
     {
       name: 'Maintenance',
       icon: Wrench,
-      status: 'Deferral Active',
+      status: 'Deferral active',
       color: 'text-stone-900',
-      shadow: 'bg-stone-900/10',
+      shadow: 'bg-stone-100 text-stone-600',
       tasks: [
-        { label: 'Room AC Filter Swap (Block C)', time: 'Deferred', status: 'deferred' },
-        { label: 'Pool Filtration Emergency Node', time: 'Live', status: 'ready' },
+        { label: 'Room AC filter swap', time: 'Deferred', status: 'deferred' },
+        { label: 'Pool filtration emergency', time: 'Live', status: 'ready' },
       ]
     },
     {
       name: 'Security',
       icon: ShieldAlert,
-      status: 'High Coverage',
+      status: 'High coverage',
       color: 'text-stone-900',
-      shadow: 'bg-stone-900/10',
+      shadow: 'bg-stone-100 text-stone-600',
       tasks: [
-        { label: 'Water Park Perimeter (09:00)', time: '09:00 AM', status: 'ready' },
-        { label: 'Activity Center Night Watch', time: '21:00 PM', status: 'ready' },
+        { label: 'Water park perimeter', time: '09:00 AM', status: 'ready' },
+        { label: 'Activity center night watch', time: '21:00 PM', status: 'ready' },
       ]
     }
   ];
 
   return (
-    <div className="space-y-16 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-      <div className="flex flex-col gap-6 px-4">
-        <h3 className="text-sm font-black text-stone-900 uppercase tracking-[0.3em] flex items-center gap-4">
-            <Building2 className="size-5" />
-            Operational Board Node
-        </h3>
-        <p className="text-stone-500 font-bold text-[13px] uppercase tracking-widest leading-relaxed max-w-2xl">
-            Real-time inter-departmental task synchronization based on the simulated Saturday posture.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-10">
-        {departments.map((dept, i) => (
-          <Card key={i} className="shadow-none border-stone-100 bg-white rounded-[3rem] overflow-hidden shadow-soft hover:shadow-premium transition-all duration-500 group border-2 hover:border-stone-900">
-            <CardHeader className="p-10 pb-6 bg-stone-50/50 group-hover:bg-white transition-colors duration-500">
-                <div className="flex justify-between items-start mb-8">
-                    <div className={`size-16 ${dept.shadow} rounded-[1.5rem] flex items-center justify-center ${dept.color} group-hover:scale-110 transition-all duration-700 shadow-inner group-hover:bg-stone-900 group-hover:text-white group-hover:shadow-premium`}>
-                        <dept.icon className="size-8" />
-                    </div>
-                    <Badge variant="outline" className={`h-8 px-4 rounded-full text-[13px] font-bold uppercase tracking-widest border-none flex items-center gap-2 bg-white shadow-sm font-bold ${dept.color} ring-1 ring-stone-100`}>
-                        <Activity className="size-3.5" />
-                        {dept.status}
-                    </Badge>
-                </div>
-                <CardTitle className="text-2xl font-black text-stone-900 uppercase tracking-tighter leading-tight">{dept.name}</CardTitle>
-                <div className="flex items-center gap-3 mt-4">
-                    <span className="text-[13px] font-bold text-stone-900 uppercase tracking-[0.2em] leading-none">Dept ID: OP-0{i+1}</span>
-                    <div className="size-1.5 bg-stone-100 rounded-full" />
-                    <span className="text-[12px] font-bold text-stone-500 uppercase tracking-widest leading-none">Sync: 12ms</span>
-                </div>
-            </CardHeader>
-            <CardContent className="p-10 pt-8 space-y-8">
-                <div className="space-y-6">
-                    {dept.tasks.map((task, j) => (
-                        <div key={j} className="flex gap-6 items-start group/task hover:translate-x-2 transition-transform cursor-pointer pb-6 border-b border-stone-50 last:border-none last:pb-0">
-                            <div className={`mt-1.5 size-10 min-w-10 rounded-xl flex items-center justify-center shadow-soft ring-2 ring-white ${
-                                task.status === 'ready' ? 'bg-emerald-50 text-emerald-500' : 
-                                task.status === 'deferred' ? 'bg-stone-50 text-stone-300' : 'bg-amber-50 text-amber-500'
-                            }`}>
-                                {task.status === 'ready' ? <CheckCircle2 className="size-5" /> : <Clock className="size-5" />}
-                            </div>
-                            <div className="space-y-2">
-                                <span className={`text-[13px] font-black block uppercase tracking-tight leading-tight ${
-                                    task.status === 'deferred' ? 'text-stone-300' : 'text-stone-900'
-                                }`}>{task.label}</span>
-                                <div className="flex items-center gap-2">
-                                    <span className="text-[13px] font-bold text-stone-500 uppercase tracking-widest leading-none font-bold">{task.time}</span>
-                                    <div className="size-1 bg-stone-100 rounded-full" />
-                                    <span className="text-[11px] font-bold text-stone-300 uppercase tracking-[0.2em] leading-none">NODE-IDX</span>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-                <Button variant="outline" className="w-full h-14 rounded-[1.5rem] border-stone-100 text-[13px] font-bold uppercase tracking-[0.2em] text-stone-900 font-bold hover:bg-stone-900 hover:text-white hover:border-none transition-all shadow-sm active:scale-95 group">
-                    Dept Dashboard
-                    <ArrowRight className="size-4 group-hover:translate-x-2 transition-transform" />
-                </Button>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 animate-in fade-in duration-500">
+      {departments.map((dept, i) => (
+        <Card key={i} className="shadow-none border-stone-200 rounded-xl overflow-hidden hover:border-stone-300 transition-colors">
+          <CardHeader className="p-5 pb-4 bg-stone-50/50 border-b border-stone-100">
+              <div className="flex justify-between items-start mb-4">
+                  <div className={`size-10 rounded-lg flex items-center justify-center ${dept.shadow}`}>
+                      <dept.icon className="size-5" />
+                  </div>
+                  <Badge variant="secondary" className="font-normal text-[12px] bg-white border border-stone-200">
+                      {dept.status}
+                  </Badge>
+              </div>
+              <CardTitle className="text-base font-semibold text-stone-900">{dept.name}</CardTitle>
+              <div className="flex items-center gap-2 mt-1">
+                  <span className="text-[12px] text-stone-500">Department</span>
+                  <div className="size-1 bg-stone-200 rounded-full" />
+                  <span className="text-[12px] text-stone-400">Live sync</span>
+              </div>
+          </CardHeader>
+          <CardContent className="p-5 space-y-5">
+              <div className="space-y-4">
+                  {dept.tasks.map((task, j) => (
+                      <div key={j} className="flex gap-4 items-start group pb-4 border-b border-stone-100 last:border-none last:pb-0">
+                          <div className={`mt-0.5 size-7 shrink-0 rounded-lg flex items-center justify-center ${
+                              task.status === 'ready' ? 'bg-emerald-50 text-emerald-500' : 
+                              task.status === 'deferred' ? 'bg-stone-50 text-stone-400' : 'bg-amber-50 text-amber-500'
+                          }`}>
+                              {task.status === 'ready' ? <CheckCircle2 className="size-4" /> : <Clock className="size-4" />}
+                          </div>
+                          <div>
+                              <span className={`text-[13px] block leading-snug ${
+                                  task.status === 'deferred' ? 'text-stone-400 line-through' : 'text-stone-900'
+                              }`}>{task.label}</span>
+                              <div className="flex items-center gap-2 mt-1">
+                                  <span className="text-[11px] text-stone-500">{task.time}</span>
+                              </div>
+                          </div>
+                      </div>
+                  ))}
+              </div>
+              <Button variant="outline" className="w-full text-[13px] font-medium text-stone-700 bg-stone-50/50 hover:bg-stone-100/80 hover:text-stone-900 border-stone-200 transition-colors shadow-none rounded-lg h-9">
+                  View department
+              </Button>
+          </CardContent>
+        </Card>
+      ))}
     </div>
   );
 }

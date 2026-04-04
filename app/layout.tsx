@@ -13,6 +13,7 @@ import { RightRail } from "@/components/dashboard/right-rail";
 
 import { ResortProvider, useResort } from "@/components/resort-context";
 import { AgentChat } from "@/components/dashboard/agent-chat";
+import { Analytics } from "@vercel/analytics/next";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -87,6 +88,7 @@ export default function RootLayout({
                 {children}
               </DashboardShell>
             </ResortProvider>
+            <Analytics />
           </TooltipProvider>
         </ThemeProvider>
       </body>

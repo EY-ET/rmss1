@@ -12,6 +12,7 @@ function ThemeProvider({
       attribute="class"
       defaultTheme="light"
       forcedTheme="light"
+      enableSystem={false}
       disableTransitionOnChange
       {...props}
     >

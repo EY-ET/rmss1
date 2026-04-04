@@ -2,23 +2,16 @@
 
 import React, { useState } from 'react';
 import { useResort } from '@/components/resort-context';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { 
-  Building2, 
   UserPlus, 
   Key, 
-  Search, 
-  Calendar, 
   CheckCircle2, 
-  Clock, 
-  AlertCircle, 
   ChevronRight,
   User,
-  Activity,
   Zap,
   ArrowRight
 } from 'lucide-react';
@@ -40,155 +33,136 @@ export function BookingTerminal() {
   const activeBookings = bookings.filter(b => b.status === 'Checked-In');
 
   return (
-    <div className="w-full space-y-12 pb-32 animate-in fade-in duration-1000">
-      
-      {/* Header */}
-      <div className="flex items-center justify-between py-6">
-        <div className="space-y-4">
-           <div className="flex items-center gap-4">
-              <div className="bg-stone-900 p-3 rounded-2xl text-white shadow-premium">
-                  <Building2 className="size-6 text-emerald-400" />
-              </div>
-              <h2 className="text-4xl font-black tracking-tighter text-stone-900 uppercase tracking-[0.3em] leading-none">Front Desk Terminal</h2>
-           </div>
-           <p className="text-stone-500 text-[14px] font-bold uppercase tracking-widest leading-relaxed">
-              Guest registration and room inventory sync for {activeBranch.name}
-           </p>
-        </div>
-        <div className="flex items-center gap-4">
-           <Badge variant="outline" className="h-12 px-8 rounded-2xl border-stone-100 bg-stone-50 text-stone-900 font-bold uppercase tracking-widest text-[13px] shadow-sm border-2">
-              <Activity className="size-4 mr-2 text-emerald-500" />
-              Terminal Active
-           </Badge>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <div className="w-full space-y-4 animate-in fade-in duration-500">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         
         {/* Left Column: Guest Management */}
-        <div className="lg:col-span-5 space-y-12">
+        <div className="lg:col-span-5 space-y-4">
           
           {/* New Registration */}
-          <Card className="shadow-none border-2 border-stone-100 rounded-[3rem] bg-white overflow-hidden shadow-soft hover:shadow-premium transition-all duration-500">
-            <CardHeader className="p-10 pb-6">
-              <CardTitle className="text-xl font-black uppercase tracking-tighter flex items-center gap-3">
-                <UserPlus className="size-6 text-stone-500" />
+          <div className="bg-white rounded-xl border border-stone-200 p-5">
+            <div className="flex flex-col gap-1 mb-5">
+              <h2 className="text-[15px] font-semibold text-stone-900 flex items-center gap-2.5">
+                <UserPlus className="size-4 text-stone-500" />
                 Register New Guest
-              </CardTitle>
-              <CardDescription className="text-[13px] font-bold text-stone-900 uppercase tracking-widest mt-2">Create guest profile & operational node</CardDescription>
-            </CardHeader>
-            <CardContent className="p-10 pt-0">
-              <form onSubmit={handleRegister} className="space-y-6">
+              </h2>
+              <span className="text-[12px] text-stone-400">Create guest profile and reservation details</span>
+            </div>
+            
+            <form onSubmit={handleRegister} className="space-y-6">
                  <div className="space-y-3">
-                    <Label className="text-[11px] font-black text-stone-300 uppercase tracking-widest">Full Name</Label>
+                    <Label className="text-[12px] text-stone-500">Full Name</Label>
                     <Input 
                       placeholder="e.g. Dawit Tesfaye" 
-                      className="h-14 bg-stone-50 border-stone-100 rounded-2xl text-sm font-bold tracking-tight focus-visible:ring-stone-900 transition-all shadow-inner"
+                      className="h-9 border-stone-200 bg-white"
                       value={newGuest.name}
                       onChange={e => setNewGuest({...newGuest, name: e.target.value})}
                     />
                  </div>
                  <div className="space-y-3">
-                    <Label className="text-[13px] font-bold text-stone-900 uppercase tracking-widest">Email Address</Label>
+                    <Label className="text-[12px] text-stone-500">Email Address</Label>
                     <Input 
                       type="email"
                       placeholder="dawit@kuriftu.com" 
-                      className="h-14 bg-stone-50 border-stone-100 rounded-2xl text-sm font-bold tracking-tight focus-visible:ring-stone-900 transition-all shadow-inner"
+                      className="h-9 border-stone-200 bg-white"
                       value={newGuest.email}
                       onChange={e => setNewGuest({...newGuest, email: e.target.value})}
                     />
                  </div>
                  <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-3">
-                        <Label className="text-[13px] font-bold text-stone-900 uppercase tracking-widest">Check In</Label>
+                        <Label className="text-[12px] text-stone-500">Check In</Label>
                         <Input 
                           placeholder="Apr 4" 
-                          className="h-14 bg-stone-50 border-stone-100 rounded-2xl text-sm font-bold tracking-tight focus-visible:ring-stone-900 transition-all shadow-inner"
+                          className="h-9 border-stone-200 bg-white"
                           value={newGuest.checkIn}
                           onChange={e => setNewGuest({...newGuest, checkIn: e.target.value})}
                         />
                     </div>
                     <div className="space-y-3">
-                        <Label className="text-[13px] font-bold text-stone-900 uppercase tracking-widest">Check Out</Label>
+                        <Label className="text-[12px] text-stone-500">Check Out</Label>
                         <Input 
                           placeholder="Apr 6" 
-                          className="h-14 bg-stone-50 border-stone-100 rounded-2xl text-sm font-bold tracking-tight focus-visible:ring-stone-900 transition-all shadow-inner"
+                          className="h-9 border-stone-200 bg-white"
                           value={newGuest.checkOut}
                           onChange={e => setNewGuest({...newGuest, checkOut: e.target.value})}
                         />
                     </div>
                  </div>
-                 <Button type="submit" className="w-full h-16 rounded-[1.5rem] bg-stone-900 text-white font-bold uppercase tracking-[0.3em] text-[13px] shadow-premium hover:scale-[1.02] active:scale-95 duration-500">
-                    Register Node
-                    <ArrowRight className="size-4 ml-3" />
+                 <Button type="submit" className="w-full h-9 rounded-lg bg-stone-900 text-white text-[12px] font-medium">
+                    Register
+                    <ArrowRight className="size-3.5 ml-1.5" />
                  </Button>
               </form>
-            </CardContent>
-          </Card>
+          </div>
 
           {/* Pending Allocation Ledger */}
-          <div className="space-y-6">
-             <h3 className="text-sm font-black text-stone-900 uppercase tracking-[0.4em] px-4 flex items-center justify-between">
-                <span>Pending Assignment</span>
-                <Badge className="bg-stone-50 text-stone-400 font-bold border-none">{pendingBookings.length} Nodes</Badge>
-             </h3>
-             <div className="space-y-4">
-                {pendingBookings.map((guest) => (
-                  <div 
-                    key={guest.id} 
-                    onClick={() => setSelectedGuestId(guest.id)}
-                    className={`p-6 rounded-[2rem] border-2 transition-all cursor-pointer group flex items-center justify-between ${
-                      selectedGuestId === guest.id ? 'bg-stone-900 border-stone-900 text-white shadow-premium scale-[1.05]' : 'bg-white border-stone-100 text-stone-900 shadow-soft'
-                    }`}
-                  >
-                    <div className="flex items-center gap-6">
-                        <div className={`size-12 rounded-xl flex items-center justify-center ${selectedGuestId === guest.id ? 'bg-white/10' : 'bg-stone-50'}`}>
-                            <User className={`size-6 ${selectedGuestId === guest.id ? 'text-emerald-400' : 'text-stone-300'}`} />
-                        </div>
-                        <div className="space-y-1">
-                            <span className="text-sm font-bold uppercase tracking-tighter block">{guest.name}</span>
-                            <span className={`text-[12px] font-bold uppercase tracking-widest ${selectedGuestId === guest.id ? 'text-white/60' : 'text-stone-400'}`}>
-                                {guest.checkIn} — {guest.checkOut}
-                            </span>
-                        </div>
+          <div className="bg-white rounded-xl border border-stone-200 p-5">
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="text-[15px] font-semibold text-stone-900">Pending assignments</h2>
+              <Badge variant="outline" className="h-6 px-2.5 text-[10px] border-stone-200 bg-white text-stone-500">
+                {pendingBookings.length}
+              </Badge>
+            </div>
+            
+            <div className="space-y-2.5">
+              {pendingBookings.length === 0 && (
+                <div className="text-[12px] text-stone-400">No pending guests.</div>
+              )}
+              {pendingBookings.map((guest) => (
+                <div
+                  key={guest.id}
+                  onClick={() => setSelectedGuestId(guest.id)}
+                  className={`p-3 rounded-lg border transition-colors cursor-pointer group flex items-center justify-between ${
+                    selectedGuestId === guest.id ? 'bg-stone-900 border-stone-900 text-white' : 'bg-white border-stone-200 text-stone-900 hover:border-stone-300'
+                  }`}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className={`size-8 rounded-md flex items-center justify-center ${selectedGuestId === guest.id ? 'bg-white/10' : 'bg-stone-50'}`}>
+                      <User className={`size-4 ${selectedGuestId === guest.id ? 'text-emerald-400' : 'text-stone-400'}`} />
                     </div>
-                    {selectedGuestId === guest.id ? <Zap className="size-4 text-emerald-400 animate-pulse" /> : <ChevronRight className="size-4 text-stone-200 group-hover:translate-x-1 transition-transform" />}
+                    <div className="min-w-0">
+                      <span className="text-[13px] font-medium block truncate">{guest.name}</span>
+                      <span className={`text-[11px] ${selectedGuestId === guest.id ? 'text-white/70' : 'text-stone-400'}`}>
+                        {guest.checkIn} — {guest.checkOut}
+                      </span>
+                    </div>
                   </div>
-                ))}
-             </div>
+                  {selectedGuestId === guest.id ? <Zap className="size-3.5 text-emerald-400" /> : <ChevronRight className="size-3.5 text-stone-300 group-hover:translate-x-0.5 transition-transform" />}
+                </div>
+              ))}
+            </div>
           </div>
 
         </div>
 
         {/* Right Column: Room Matrix */}
-        <div className="lg:col-span-7 space-y-12">
+        <div className="lg:col-span-7 space-y-4">
           
-          <Card className="shadow-none border-2 border-stone-100 rounded-[4rem] bg-white overflow-hidden shadow-soft">
-            <CardHeader className="p-12 pb-8 border-b border-stone-50">
-               <div className="flex justify-between items-center">
-                  <div className="space-y-2">
-                    <CardTitle className="text-3xl font-black uppercase tracking-tighter flex items-center gap-4">
-                        <Key className="size-8 text-stone-900" />
-                        Asset Matrix
-                    </CardTitle>
-                    <CardDescription className="text-[12px] font-black text-stone-500 uppercase tracking-widest">Real-time room status and allocation Grid</CardDescription>
-                  </div>
-                  <div className="flex items-center gap-3">
-                     {['Available', 'Occupied', 'Ready', 'Maintenance'].map(status => (
+          <div className="bg-white rounded-xl border border-stone-200 p-5">
+            <div className="flex justify-between items-center mb-5">
+              <div className="flex flex-col gap-1">
+                <h2 className="text-[15px] font-semibold text-stone-900 flex items-center gap-2.5">
+                  <Key className="size-4 text-stone-500" />
+                  Asset Matrix
+                </h2>
+                <span className="text-[12px] text-stone-400">Assign selected guests to available rooms</span>
+              </div>
+              <div className="flex items-center gap-2">
+                 {['Available', 'Occupied', 'Ready', 'Maintenance'].map(status => (
                         <div key={status} className="flex items-center gap-2">
                             <div className={`size-2.5 rounded-full ${
                                 status === 'Available' ? 'bg-stone-100' :
                                 status === 'Occupied' ? 'bg-stone-900' :
                                 status === 'Ready' ? 'bg-emerald-500' : 'bg-amber-500'
                             }`} />
-                            <span className="text-[12px] font-bold text-stone-900 uppercase tracking-widest">{status}</span>
+                             <span className="text-[11px] text-stone-500">{status}</span>
                         </div>
                      ))}
                   </div>
                </div>
-            </CardHeader>
-            <CardContent className="p-12">
-               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+               
+               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
                   {activeBranch.rooms.map((room) => {
                     const isSelectable = room.status === 'Available' || room.status === 'Ready';
                     return (
@@ -196,15 +170,15 @@ export function BookingTerminal() {
                           key={room.id}
                           disabled={!selectedGuestId || !isSelectable}
                           onClick={() => selectedGuestId && assignRoom(selectedGuestId, room.number)}
-                          className={`flex flex-col items-center justify-center p-8 rounded-[2.5rem] border-2 transition-all duration-300 relative group ${
-                             room.status === 'Occupied' ? 'bg-stone-900 border-stone-900 text-white shadow-premium' :
-                             room.status === 'Ready' ? 'bg-white border-emerald-500 text-stone-900 shadow-soft' :
+                            className={`flex flex-col items-start justify-center p-3 rounded-lg border transition-colors duration-200 relative group min-h-[86px] ${
+                              room.status === 'Occupied' ? 'bg-stone-900 border-stone-900 text-white' :
+                              room.status === 'Ready' ? 'bg-emerald-50 border-emerald-200 text-emerald-700' :
                              room.status === 'Maintenance' ? 'bg-amber-50 border-amber-200 text-amber-700' :
-                             'bg-stone-50/50 border-stone-100 text-stone-400 hover:border-stone-900 hover:bg-white hover:text-stone-900 cursor-pointer shadow-none'
+                              'bg-white border-stone-200 text-stone-700 hover:border-stone-300 cursor-pointer'
                           } ${(!selectedGuestId && isSelectable) ? 'opacity-80' : ''}`}
                         >
-                            <span className="text-[12px] font-bold uppercase tracking-[0.1em] mb-3 opacity-60">{room.type}</span>
-                            <span className="text-3xl font-black tracking-tighter leading-none mb-4">{room.number}</span>
+                             <span className="text-[10px] text-stone-400 mb-1">{room.type}</span>
+                             <span className="text-[16px] font-semibold tracking-[-0.01em] mb-2">{room.number}</span>
                             <div className={`size-1.5 rounded-full ${
                                 room.status === 'Occupied' ? 'bg-emerald-400' : 
                                 room.status === 'Ready' ? 'bg-emerald-500 animate-pulse' : 
@@ -212,39 +186,44 @@ export function BookingTerminal() {
                             }`} />
                             
                             {selectedGuestId && isSelectable && (
-                                <div className="absolute inset-0 bg-stone-900 text-white rounded-[2.5rem] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <span className="text-[10px] font-black uppercase tracking-[0.3em]">Assign Hub</span>
+                              <div className="absolute inset-0 bg-stone-900 text-white rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span className="text-[10px] font-medium">Assign</span>
                                 </div>
                             )}
                         </button>
                     );
                   })}
                </div>
-            </CardContent>
-          </Card>
+          </div>
 
           {/* Active Ledger */}
-          <div className="space-y-6">
-             <h3 className="text-sm font-black text-stone-900 uppercase tracking-[0.4em] px-4 flex items-center justify-between">
-                <span>Active Occupants</span>
-                <Badge className="bg-stone-900 text-white font-bold border-none">{activeBookings.length} Nodes</Badge>
-             </h3>
-             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-white rounded-xl border border-stone-200 p-5">
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="text-[15px] font-semibold text-stone-900">Active occupants</h2>
+              <Badge variant="outline" className="h-6 px-2.5 text-[10px] border-stone-200 bg-white text-stone-500">
+                {activeBookings.length}
+              </Badge>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {activeBookings.length === 0 && (
+                <div className="text-[12px] text-stone-400">No checked-in guests yet.</div>
+              )}
                 {activeBookings.map((guest) => (
-                  <div key={guest.id} className="p-8 bg-white border-2 border-stone-100 rounded-[3rem] shadow-soft hover:shadow-premium transition-all duration-500 flex items-center gap-6">
-                     <div className="size-16 bg-stone-50 rounded-2xl flex items-center justify-center text-stone-300">
-                        <CheckCircle2 className="size-8 text-emerald-500" />
-                     </div>
-                     <div className="space-y-2">
-                        <h4 className="text-xl font-black text-stone-900 uppercase tracking-tighter leading-none">{guest.name}</h4>
-                        <div className="flex items-center gap-3">
-                           <Badge className="bg-stone-900 text-white text-[10px] uppercase font-black tracking-widest px-3 h-6">Room {guest.roomNumber}</Badge>
-                           <span className="text-[10px] font-black text-stone-300 uppercase tracking-widest">{guest.email}</span>
-                        </div>
-                     </div>
+                  <div key={guest.id} className="p-3 bg-stone-50/50 border border-stone-100 rounded-lg flex items-start gap-3">
+                    <div className="size-7 rounded-md bg-white border border-stone-200 flex items-center justify-center text-emerald-500">
+                      <CheckCircle2 className="size-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-[13px] font-medium text-stone-900 truncate">{guest.name}</h4>
+                      <div className="flex items-center gap-2 mt-1">
+                        <Badge className="bg-stone-900 text-white text-[10px] px-2 h-5">Room {guest.roomNumber}</Badge>
+                        <span className="text-[11px] text-stone-400 truncate">{guest.email}</span>
+                      </div>
+                    </div>
                   </div>
                 ))}
-             </div>
+              </div>
           </div>
 
         </div>

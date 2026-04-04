@@ -1,15 +1,64 @@
-// @ts-nocheck
 'use client';
 
 import * as React from 'react';
 import { useState, useRef, useEffect } from 'react';
-import { X, Send, Sparkles, Bot, CheckCircle2 } from 'lucide-react';
+import { X, Send, Sparkles, Bot, CheckCircle2, CalendarPlus, MessageSquare, Mail, Smartphone, Loader2, Workflow } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 import { useChat } from '@ai-sdk/react';
 import { useResort } from '@/components/resort-context';
+
+const TOOL_META: Record<string, { label: string; icon: React.ComponentType<{ className?: string }>; tone: string }> = {
+  execute_override_plan: { label: 'Override Engine', icon: Workflow, tone: 'text-indigo-700 bg-indigo-50 border-indigo-100' },
+  create_google_calendar_event: { label: 'Google Calendar', icon: CalendarPlus, tone: 'text-blue-700 bg-blue-50 border-blue-100' },
+  post_to_slack: { label: 'Slack Dispatch', icon: MessageSquare, tone: 'text-violet-700 bg-violet-50 border-violet-100' },
+  send_operational_email: { label: 'Email Dispatch', icon: Mail, tone: 'text-amber-700 bg-amber-50 border-amber-100' },
+  send_sms_alert: { label: 'SMS Alert', icon: Smartphone, tone: 'text-emerald-700 bg-emerald-50 border-emerald-100' },
+};
+
+type ToolInvocationSnapshot = {
+  toolCallId?: string;
+  toolName: string;
+  state: string;
+  args?: unknown;
+  output?: unknown;
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function readRecordField(record: Record<string, unknown>, key: string) {
+  return Object.prototype.hasOwnProperty.call(record, key) ? record[key] : undefined;
+}
+
+function getInvocationData(part: unknown): ToolInvocationSnapshot {
+  const partRecord = isRecord(part) ? part : {};
+  const toolInvocation = readRecordField(partRecord, 'toolInvocation');
+  const base = isRecord(toolInvocation) ? toolInvocation : partRecord;
+
+  const toolCallId = readRecordField(base, 'toolCallId') || readRecordField(partRecord, 'toolCallId') || readRecordField(partRecord, 'id');
+  const toolName = readRecordField(base, 'toolName') || readRecordField(partRecord, 'toolName');
+  const state = readRecordField(base, 'state') || readRecordField(partRecord, 'state');
+  const args = readRecordField(base, 'args') || readRecordField(partRecord, 'args');
+  const output = readRecordField(base, 'result') || readRecordField(partRecord, 'output');
+
+  return {
+    toolCallId: typeof toolCallId === 'string' ? toolCallId : undefined,
+    toolName: typeof toolName === 'string' ? toolName : 'tool',
+    state: typeof state === 'string' ? state : 'call',
+    args,
+    output,
+  };
+}
+
+function renderPayload(payload: unknown) {
+  if (!payload) return 'No payload';
+  const text = JSON.stringify(payload, null, 2);
+  return text.length > 1200 ? `${text.slice(0, 1200)}\n...` : text;
+}
 
 export function AgentChat() {
   const { activeBranch, bookings } = useResort();
@@ -88,12 +137,12 @@ export function AgentChat() {
           <div className="flex-1 overflow-hidden">
             <ScrollArea className="h-full p-4" ref={scrollRef}>
               <div className="space-y-4">
-                {messages.map((msg: any) => (
+                  {messages.map((msg) => (
                   <div key={msg.id} className={`flex flex-col gap-1.5 ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
                     <span className="text-[10px] text-stone-400">
                       {msg.role === 'assistant' ? 'Resort AI' : 'You'} · Just now
                     </span>
-                    {msg.parts?.map((part: any, i: number) => {
+                    {msg.parts?.map((part, i) => {
                       if (part.type === 'text') {
                         return (
                           <div key={i} className={`max-w-[85%] px-4 py-3 text-[13px] leading-relaxed ${
@@ -106,22 +155,49 @@ export function AgentChat() {
                         );
                       }
                       if (part.type === 'tool-invocation') {
+                        const invocation = getInvocationData(part);
+                        const meta = TOOL_META[invocation.toolName] || {
+                          label: invocation.toolName,
+                          icon: Workflow,
+                          tone: 'text-stone-700 bg-stone-50 border-stone-200',
+                        };
+                        const ToolIcon = meta.icon;
+                        const state = String(invocation.state || 'call');
+                        const isDone = state === 'result' || state === 'call-executed' || state === 'output-available';
+                        const outputRecord = isRecord(invocation.output) ? invocation.output : null;
+                        const isFailed = state === 'error' || outputRecord?.status === 'failed';
+
                         return (
-                          <div key={part.toolCallId} className="max-w-[90%] px-4 py-3 text-[12px] bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-100 mt-2 flex flex-col gap-2 shadow-sm animate-in zoom-in-95">
-                            <div className="flex items-center gap-2 font-bold uppercase tracking-widest text-[11px] text-emerald-600">
-                              <CheckCircle2 className="size-4" />
-                              <span>Executive Dispatch Executed</span>
+                          <div key={invocation.toolCallId || i} className={`max-w-[95%] px-3.5 py-3 rounded-xl border mt-2 flex flex-col gap-2 shadow-sm animate-in zoom-in-95 ${meta.tone}`}>
+                            <div className="flex items-center gap-2 text-[11px] font-semibold tracking-wide uppercase">
+                              {isDone ? (
+                                <CheckCircle2 className="size-4" />
+                              ) : (
+                                <Loader2 className="size-4 animate-spin" />
+                              )}
+                              <ToolIcon className="size-4" />
+                              <span>{meta.label}</span>
+                              <span className="ml-auto text-[10px] opacity-70">
+                                {isFailed ? 'failed' : isDone ? 'completed' : 'executing'}
+                              </span>
                             </div>
-                            <div className="bg-white rounded-md p-3 border border-emerald-100/50 shadow-sm whitespace-pre-wrap font-mono text-[10px] leading-relaxed break-words">
-                              {part.state === 'call-executed'
-                                ? (part.output?.dispatchedEmailContent || "Operational directive completed.")
-                                : "Executing secure operational directive..."}
+                            <div className="bg-white rounded-md p-3 border border-current/10 shadow-sm whitespace-pre-wrap font-mono text-[10px] leading-relaxed break-words text-stone-700">
+                              {isDone ? renderPayload(invocation.output) : renderPayload(invocation.args)}
                             </div>
                           </div>
                         );
                       }
                       return null;
                     })}
+                    {(!msg.parts || msg.parts.length === 0) && typeof msg.content === 'string' && msg.content.trim() ? (
+                      <div className={`max-w-[85%] px-4 py-3 text-[13px] leading-relaxed ${
+                        msg.role === 'user'
+                          ? 'bg-stone-900 text-white rounded-2xl rounded-br-md'
+                          : 'bg-stone-50 text-stone-900 rounded-2xl rounded-bl-md border border-stone-100'
+                      }`}>
+                        {msg.content}
+                      </div>
+                    ) : null}
                   </div>
                 ))}
                 {isLoading && (
@@ -141,12 +217,16 @@ export function AgentChat() {
           {/* Input */}
           <div className="p-4 border-t border-stone-100 shrink-0">
             <div className="flex gap-2 mb-3 overflow-x-auto">
-              {['Risk Analysis', 'Staff Forecast', 'Peak Arrivals'].map(s => (
+              {[
+                'Execute staffing override and notify Slack, email, SMS',
+                'Schedule 8am ops sync in Google Calendar',
+                'Send critical SMS to front desk about VIP arrivals',
+              ].map(s => (
                 <button
                   key={s}
                   className="shrink-0 text-[11px] text-stone-500 px-3 py-1.5 rounded-full bg-stone-50 border border-stone-100 hover:bg-stone-900 hover:text-white hover:border-stone-900 transition-all"
                   onClick={() => {
-                    setLocalInput(`Analyze ${s}`);
+                    setLocalInput(s);
                   }}
                 >
                   {s}

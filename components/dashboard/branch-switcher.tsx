@@ -27,44 +27,44 @@ export function BranchSwitcher() {
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
-              className="data-[state=open]:bg-stone-100 data-[state=open]:text-stone-900 h-16 rounded-xl hover:bg-stone-50 transition-colors px-3 py-6"
+              className="data-[state=open]:bg-stone-50 h-12 rounded-lg hover:bg-stone-50 transition-colors px-2.5"
             >
-              <div className="flex aspect-square size-10 items-center justify-center rounded-xl bg-stone-900 text-stone-100 shadow-xl">
-                <Building2 className="size-5" />
+              <div className="flex size-8 items-center justify-center rounded-lg bg-stone-900 text-white">
+                <Building2 className="size-4" />
               </div>
-              <div className="grid flex-1 text-left text-sm leading-tight ml-2">
-                <span className="truncate font-bold tracking-tight text-stone-900 group-data-[collapsible=icon]:hidden">
-                  {activeBranch.name}
+              <div className="grid flex-1 text-left leading-tight ml-1.5">
+                <span className="truncate text-[13px] font-semibold text-stone-900 group-data-[collapsible=icon]:hidden">
+                  {activeBranch.name.replace('Kuriftu ', '')}
                 </span>
-                <span className="truncate text-[10px] font-bold text-stone-400 uppercase tracking-widest group-data-[collapsible=icon]:hidden">
+                <span className="truncate text-[10px] text-stone-400 group-data-[collapsible=icon]:hidden">
                   {activeBranch.plan}
                 </span>
               </div>
-              <ChevronsUpDown className="ml-auto size-4 text-stone-300 group-data-[collapsible=icon]:hidden" />
+              <ChevronsUpDown className="ml-auto size-3.5 text-stone-300 group-data-[collapsible=icon]:hidden" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="w-[--radix-dropdown-menu-trigger-width] min-w-80 rounded-2xl p-2 shadow-2xl border-stone-100"
+            className="w-[--radix-dropdown-menu-trigger-width] min-w-64 rounded-xl p-1.5 border-stone-200"
             align="start"
             side="bottom"
-            sideOffset={10}
+            sideOffset={8}
           >
-            <DropdownMenuLabel className="text-[10px] font-bold text-stone-400 uppercase tracking-widest px-3 py-2">
+            <DropdownMenuLabel className="text-[10px] text-stone-400 px-2 py-1.5">
               Resort Branches
             </DropdownMenuLabel>
-            <DropdownMenuSeparator className="bg-stone-50" />
+            <DropdownMenuSeparator className="bg-stone-100" />
             {branches.map((branch) => (
               <DropdownMenuItem
                 key={branch.id}
                 onClick={() => setActiveBranch(branch)}
-                className="flex items-center gap-3 p-3 rounded-xl cursor-pointer hover:bg-stone-50 transition-colors"
+                className="flex items-center gap-2.5 p-2 rounded-lg cursor-pointer"
               >
-                <div className="flex size-8 items-center justify-center rounded-lg border border-stone-200 bg-white text-[10px] font-bold shadow-sm">
+                <div className="flex size-7 items-center justify-center rounded-md border border-stone-200 bg-stone-50 text-[10px] font-semibold">
                   {branch.logo}
                 </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-sm font-bold text-stone-900 tracking-tight">{branch.name}</span>
-                  <span className="text-[10px] font-bold text-stone-400 uppercase tracking-widest">{branch.plan}</span>
+                <div className="flex flex-col">
+                  <span className="text-[13px] font-medium text-stone-900">{branch.name}</span>
+                  <span className="text-[10px] text-stone-400">{branch.plan}</span>
                 </div>
               </DropdownMenuItem>
             ))}

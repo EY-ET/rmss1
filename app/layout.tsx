@@ -10,7 +10,7 @@ import { AppSidebar } from "@/components/dashboard/app-sidebar"
 import { Separator } from "@/components/ui/separator";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { RightRail } from "@/components/dashboard/right-rail";
-import { Badge } from "@/components/ui/badge";
+
 import { ResortProvider, useResort } from "@/components/resort-context";
 import { AgentChat } from "@/components/dashboard/agent-chat";
 
@@ -31,39 +31,34 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset className="bg-stone-50/10 min-h-screen flex flex-col">
-        <header className="flex h-20 shrink-0 items-center gap-2 border-b px-8 bg-white/80 backdrop-blur-md sticky top-0 z-30">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-stone-200 px-6 bg-white sticky top-0 z-30">
           <div className="flex flex-1 items-center justify-between">
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-4">
               <SidebarTrigger className="-ml-1" />
-              <Separator orientation="vertical" className="h-6" />
+              <Separator orientation="vertical" className="h-5" />
               <div>
-                <div className="flex items-center gap-3">
-                  <h1 className="text-base font-bold text-stone-900 uppercase tracking-widest leading-none">
-                     {activeBranch.name} Resort
-                  </h1>
-                  <Badge variant="outline" className="text-[12px] font-bold uppercase tracking-widest text-stone-900 border-stone-200 shadow-none px-3 py-1 bg-stone-50">Decision Pending</Badge>
-                </div>
-                <div className="flex items-center gap-4 text-[12px] text-stone-500 font-bold uppercase tracking-wider mt-1.5 ">
-                  <span className="tracking-tight">Tomorrow, Saturday</span>
-                  <span className="text-stone-300">/</span>
-                  <span className="tracking-tight">Synced 2 min ago</span>
-                  <span className="text-stone-200">/</span>
-                  <span className="tracking-tight">GM: Dawit T.</span>
+                <h1 className="text-[14px] font-semibold text-stone-900 leading-none">
+                  {activeBranch.name}
+                </h1>
+                <div className="flex items-center gap-3 text-[11px] text-stone-400 mt-1">
+                  <span>Saturday, Apr 5</span>
+                  <span className="text-stone-200">·</span>
+                  <span>Synced 2m ago</span>
+                  <span className="text-stone-200">·</span>
+                  <span>GM: Dawit T.</span>
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-8 text-[13px] font-bold uppercase tracking-widest text-stone-900">
-              <span className="cursor-pointer hover:text-stone-900 transition-colors tracking-tight">GitHub</span>
-              <span className="cursor-pointer hover:text-stone-900 transition-colors tracking-tight">Support</span>
-              <div className="size-9 rounded-full bg-stone-100 border border-stone-200 flex items-center justify-center text-stone-900 font-bold shadow-sm">DT</div>
+            <div className="flex items-center gap-5 text-[13px] text-stone-500">
+              <div className="size-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-[11px] font-semibold">DT</div>
             </div>
           </div>
         </header>
         <main className="flex flex-1 flex-row overflow-hidden relative">
-          <div className="flex-1 p-8 lg:p-12 overflow-y-auto w-full max-w-full">
+          <div className="flex-1 p-6 overflow-y-auto w-full max-w-full">
             {children}
           </div>
-          <aside className="hidden xl:block w-[380px] border-l border-stone-100/50 bg-white sticky top-20 h-[calc(100vh-80px)] overflow-y-auto">
+          <aside className="hidden xl:block w-[340px] border-l border-stone-200 bg-white sticky top-14 h-[calc(100vh-56px)] overflow-y-auto">
             <RightRail />
           </aside>
         </main>
